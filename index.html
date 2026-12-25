@@ -346,8 +346,8 @@ img.shop-logo {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* モールのロゴ枠。公式ロゴ画像が用意できたら、
-   <span class="mall-logo">…</span> を <img class="mall-logo" src="assets/ファイル名.png" alt=""> に置き換える */
+/* 公式ロゴがないモール用の頭文字バッジ（今は未使用）。
+   <span class="mall-logo" aria-hidden="true">頭</span> と <span class="mall-name">モール名</span> を並べて使う */
 .mall-logo {
   flex: none;
   width: 48px;
@@ -377,6 +377,19 @@ img.mall-logo {
   flex-direction: column;
   gap: 1px;
 }
+/* モールの公式ロゴ（横長）。色や形は変えずにそのまま表示する。
+   高さは style="--logo-h: 28px" で1つずつ調整できる */
+.mall-wordmark {
+  display: block;
+  height: var(--logo-h, 28px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  align-self: flex-start;
+  margin: 2px 0 5px;
+}
+.mall:has(.mall-wordmark) { padding-left: 20px; }
 .mall-name {
   font-family: var(--font-display);
   font-weight: 700;
@@ -562,16 +575,15 @@ img.mall-logo {
 
     <!--
       モールの追加・変更のしかた
-      ・追加：下の <li>…</li> を1つコピーして、href（リンク先）・ロゴ・モール名を書き換える
+      ・追加：下の <li>…</li> を1つコピーして、href（リンク先）・ロゴ画像（src）・モール名（alt）を書き換える
       ・リンク先の変更：href="…" の中身だけを書き換える（URLの & は &amp; と書く）
       ・並び順の変更：<li>…</li> ごと上下に入れ替える
     -->
     <ul class="malls">
       <li>
         <a class="mall" href="https://search.rakuten.co.jp/search/mall/%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97/?pls=1&amp;sid=349576">
-          <span class="mall-logo" aria-hidden="true">楽</span>
           <span class="mall-body">
-            <span class="mall-name">楽天ふるさと納税</span>
+            <img class="mall-wordmark" src="assets/mall-rakuten.svg" alt="楽天ふるさと納税" width="164" height="36" style="--logo-h: 36px" decoding="async">
             <span class="mall-note">返礼品の一覧を見る</span>
           </span>
           <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
@@ -579,9 +591,8 @@ img.mall-logo {
       </li>
       <li>
         <a class="mall" href="https://www.furusato-tax.jp/search?city_code%5B%5D=29201&amp;display_company_name_row1=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE+%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97&amp;is_target_companies=1">
-          <span class="mall-logo" aria-hidden="true">チ</span>
           <span class="mall-body">
-            <span class="mall-name">ふるさとチョイス</span>
+            <img class="mall-wordmark" src="assets/mall-choice.svg" alt="ふるさとチョイス" width="163" height="24" style="--logo-h: 23px" decoding="async">
             <span class="mall-note">返礼品の一覧を見る</span>
           </span>
           <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
@@ -589,9 +600,8 @@ img.mall-logo {
       </li>
       <li>
         <a class="mall" href="https://furunavi.jp/Municipal/Product/Search?municipalid=1198&amp;keyword=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97">
-          <span class="mall-logo" aria-hidden="true">ふ</span>
           <span class="mall-body">
-            <span class="mall-name">ふるなび</span>
+            <img class="mall-wordmark" src="assets/mall-furunavi.svg" alt="ふるなび" width="166" height="36" style="--logo-h: 26px" decoding="async">
             <span class="mall-note">返礼品の一覧を見る</span>
           </span>
           <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
@@ -599,9 +609,8 @@ img.mall-logo {
       </li>
       <li>
         <a class="mall" href="https://furusato.wowma.jp/products/list.php?municipality_code=292010&amp;search_word=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97">
-          <span class="mall-logo" aria-hidden="true">au</span>
           <span class="mall-body">
-            <span class="mall-name">au PAY ふるさと納税</span>
+            <img class="mall-wordmark" src="assets/mall-aupay.png" alt="au PAY ふるさと納税" width="1424" height="116" style="--logo-h: 16px" decoding="async">
             <span class="mall-note">返礼品の一覧を見る</span>
           </span>
           <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
