@@ -255,7 +255,7 @@ h1, h2, p, ul, figure { margin: 0; }
   transition: transform .28s cubic-bezier(.2, .7, .2, 1), box-shadow .28s ease, border-color .28s ease;
   -webkit-tap-highlight-color: transparent;
 }
-/* ショップのロゴ枠。ロゴ画像にするときは <img class="shop-logo" src="assets/ファイル名.png" alt=""> に置き換える */
+/* ショップのロゴ。画像は assets/shop-◯◯ に置く（正方形）。ロゴ画像がないショップは <span class="shop-logo" aria-hidden="true">頭文字</span> でも表示できる */
 .shop-logo {
   width: 38px;
   height: 38px;
@@ -272,8 +272,12 @@ h1, h2, p, ul, figure { margin: 0; }
   transition: background-color .28s ease, color .28s ease;
 }
 img.shop-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   background: var(--card);
-  object-fit: contain;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(121, 88, 63, .14);
 }
 .shop-name {
   font-family: var(--font-display);
@@ -288,7 +292,7 @@ img.shop-logo {
     box-shadow: var(--shadow-lift);
     border-color: rgba(121, 88, 63, .2);
   }
-  .shop:hover .shop-logo {
+  .shop:hover span.shop-logo {
     background: var(--main);
     color: var(--card);
   }
@@ -468,7 +472,8 @@ img.mall-logo {
   .shops-text { font-size: 15px; }
   .shop-list { gap: 12px; }
   .shop { min-height: 104px; }
-  .shop-logo { width: 44px; height: 44px; font-size: 18px; }
+  .shop-logo, img.shop-logo { width: 46px; height: 46px; font-size: 18px; }
+  img.shop-logo { border-radius: 12px; }
   .shop-name { font-size: 13.5px; }
 }
 
@@ -541,11 +546,11 @@ img.mall-logo {
     <h2 class="section-title" id="shops-title">オンラインショップ</h2>
     <p class="shops-text"><span class="ph">鹿ドットの商品は、</span><span class="ph">各ショップで</span><span class="ph">お買い求めいただけます。</span></p>
     <ul class="shop-list">
-      <li><a class="shop" href="https://shikadot.base.shop/"><span class="shop-logo" aria-hidden="true">B</span><span class="shop-name">BASE</span></a></li>
-      <li><a class="shop" href="https://www.creema.jp/c/shikadot/item/onsale"><span class="shop-logo" aria-hidden="true">C</span><span class="shop-name">Creema</span></a></li>
-      <li><a class="shop" href="https://minne.com/@shikadot"><span class="shop-logo" aria-hidden="true">m</span><span class="shop-name">minne</span></a></li>
-      <li><a class="shop" href="https://shikadot.stores.jp/"><span class="shop-logo" aria-hidden="true">S</span><span class="shop-name">STORES</span></a></li>
-      <li><a class="shop" href="https://www.iichi.com/shop/shikadot"><span class="shop-logo" aria-hidden="true">i</span><span class="shop-name">iichi</span></a></li>
+      <li><a class="shop" href="https://shikadot.base.shop/"><img class="shop-logo" src="assets/shop-base.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">BASE</span></a></li>
+      <li><a class="shop" href="https://www.creema.jp/c/shikadot/item/onsale"><img class="shop-logo" src="assets/shop-creema.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">Creema</span></a></li>
+      <li><a class="shop" href="https://minne.com/@shikadot"><img class="shop-logo" src="assets/shop-minne.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">minne</span></a></li>
+      <li><a class="shop" href="https://shikadot.stores.jp/"><img class="shop-logo" src="assets/shop-stores.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">STORES</span></a></li>
+      <li><a class="shop" href="https://www.iichi.com/shop/shikadot"><img class="shop-logo" src="assets/shop-iichi.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">iichi</span></a></li>
     </ul>
   </section>
 
