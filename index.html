@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鹿ドット（SHIKA DOT）公式リンク集</title>
+<meta name="description" content="奈良の鹿をモチーフにしたオリジナル雑貨ブランド「鹿ドット」の公式リンク集。靴下・アームカバー・マスキングテープは、奈良県奈良市のふるさと納税返礼品としてお選びいただけます。">
+<meta name="theme-color" content="#FAF7F2">
+
+<!-- 公開URLを変えたとき（独自ドメインなど）は、下の canonical・og:url・og:image の3か所を書き換えてください -->
+<link rel="canonical" href="https://onestop0716-dot.github.io/shikadot/">
+<meta property="og:url" content="https://onestop0716-dot.github.io/shikadot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="鹿ドット（SHIKA DOT）">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="鹿ドット（SHIKA DOT）公式リンク集">
+<meta property="og:description" content="奈良の鹿を、暮らしのそばに。鹿ドットは奈良県奈良市のふるさと納税返礼品としてお選びいただけます。">
+<meta property="og:image" content="https://onestop0716-dot.github.io/shikadot/assets/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+
+<style>
+:root {
+  /* レイアウト：最大600pxの1カラム。写真は2列を半段ずらして並べ、最後に商品と同じ水玉の帯で締める */
+  --bg: #FAF7F2;
+  --main: #79583F;
+  --sub: #C6A88A;
+  --accent: #E8D9C8;
+  --ink: #49392E;
+  --card: #FFFFFF;
+  --panel: #F3EBDF;
+  --font-display: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-body: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  --shadow-rest: 0 1px 2px rgba(73, 57, 46, .05), 0 8px 20px rgba(73, 57, 46, .06);
+  --shadow-lift: 0 2px 4px rgba(73, 57, 46, .06), 0 14px 28px rgba(73, 57, 46, .11);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: .04em;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* 鹿の子模様：ページ上部にだけ薄く敷き、下に向かって消す */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 440px;
+  background-image:
+    radial-gradient(circle, var(--accent) 0 4px, transparent 4.6px),
+    radial-gradient(circle, var(--accent) 0 4px, transparent 4.6px);
+  background-size: 38px 38px;
+  background-position: 0 0, 19px 19px;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 0, #000 0, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  mask-image: radial-gradient(120% 100% at 50% 0, #000 0, rgba(0, 0, 0, .55) 45%, transparent 100%);
+  pointer-events: none;
+}
+
+img { max-width: 100%; display: block; }
+
+.page {
+  position: relative;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+h1, h2, p, ul, figure { margin: 0; }
+
+/* 文の途中で改行させたくない語句のまとまり */
+.ph { display: inline-block; }
+
+/* ---------- 1. ブランドヘッダー ---------- */
+.brand {
+  padding-top: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+
+.brand-logo { width: min(232px, 62vw); height: auto; }
+
+.brand-copy {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(21px, 6vw, 26px);
+  line-height: 1.6;
+  letter-spacing: .14em;
+  text-indent: .14em;
+  color: var(--main);
+  text-wrap: balance;
+}
+
+.brand-text {
+  max-width: 28em;
+  font-size: 14px;
+  line-height: 2.05;
+}
+.brand-text > span {
+  display: block;
+  text-wrap: balance;
+}
+
+/* 見出しの上に置く三つの点 */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+.dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sub);
+}
+.dots i:nth-child(2) { background: var(--main); }
+
+/* ---------- 2. メインビジュアル ---------- */
+.lineup {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.6;
+  letter-spacing: .12em;
+  text-indent: .12em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.catalog {
+  list-style: none;
+  padding: 0 0 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  row-gap: 26px;
+}
+.catalog li { min-width: 0; }
+.catalog li:nth-child(even) { transform: translateY(36px); }
+
+.catalog figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.catalog img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--accent);
+  box-shadow: var(--shadow-rest);
+}
+
+.catalog figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 4px;
+}
+.item-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.6;
+  letter-spacing: .06em;
+}
+.item-spec {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--main);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 写真がまだ無い商品用の差し替え枠（img の代わりに <div class="photo-slot">写真準備中</div>） */
+.photo-slot {
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  border: 1.5px dashed var(--sub);
+  background: var(--panel);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: var(--main);
+}
+
+/* ---------- 3. ふるさと納税リンク集 ---------- */
+.furusato {
+  background: var(--panel);
+  border-radius: 28px;
+  padding: 40px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.furusato-text {
+  text-align: center;
+  font-size: 14px;
+  line-height: 2;
+  text-wrap: balance;
+  padding: 0 6px;
+}
+
+.malls {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mall {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 13px 16px 13px 14px;
+  background: var(--card);
+  border: 1px solid rgba(121, 88, 63, .09);
+  border-radius: 18px;
+  box-shadow: var(--shadow-rest);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1), box-shadow .28s ease, border-color .28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* モールのロゴ枠。公式ロゴ画像が用意できたら、
+   <span class="mall-logo">…</span> を <img class="mall-logo" src="assets/ファイル名.png" alt=""> に置き換える */
+.mall-logo {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--main);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0;
+  line-height: 1;
+}
+img.mall-logo {
+  background: var(--card);
+  object-fit: contain;
+  padding: 4px;
+  border: 1px solid rgba(121, 88, 63, .1);
+}
+
+.mall-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.mall-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: .05em;
+}
+.mall-note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--main);
+}
+
+.mall-arrow {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--main);
+  display: grid;
+  place-items: center;
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1), background-color .28s ease, color .28s ease;
+}
+.mall-arrow svg { width: 16px; height: 16px; }
+
+@media (hover: hover) {
+  .mall:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(121, 88, 63, .2);
+  }
+  .mall:hover .mall-arrow {
+    transform: translateX(3px);
+    background: var(--main);
+    color: var(--card);
+  }
+}
+.mall:active { transform: translateY(0) scale(.99); }
+.mall:focus-visible {
+  outline: 2px solid var(--main);
+  outline-offset: 3px;
+}
+
+.furusato-foot {
+  text-align: center;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--main);
+  padding: 4px 6px 0;
+}
+
+/* ---------- 4. フッター ---------- */
+/* 商品と同じ、茶色に白い水玉の帯 */
+.tape {
+  margin-top: 72px;
+  height: 46px;
+  background-color: var(--main);
+  background-image:
+    radial-gradient(circle, #fff 0 3.6px, transparent 4.1px),
+    radial-gradient(circle, #fff 0 3.6px, transparent 4.1px);
+  background-size: 23px 23px;
+  background-position: 0 0, 11.5px 11.5px;
+}
+
+.site-footer {
+  padding: 44px 20px 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.site-footer img { width: 132px; height: auto; }
+.footer-company { font-size: 13px; }
+.footer-copy {
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--main);
+}
+
+@media (min-width: 520px) {
+  body { font-size: 16px; }
+  .page { gap: 80px; }
+  .brand { padding-top: 88px; gap: 26px; }
+  .brand-text { font-size: 15px; }
+  .catalog { column-gap: 24px; row-gap: 34px; padding-bottom: 48px; }
+  .catalog li:nth-child(even) { transform: translateY(48px); }
+  .item-name { font-size: 15px; }
+  .furusato { padding: 52px 36px 30px; border-radius: 32px; }
+  .section-title { font-size: 21px; }
+  .furusato-text { font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mall, .mall-arrow { transition: none; }
+  .mall:hover, .mall:active, .mall:hover .mall-arrow { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- 1. ブランドヘッダー -->
+  <header class="brand">
+    <h1><img class="brand-logo" src="assets/logo.png" width="1125" height="351" alt="鹿ドット（SHIKA DOT）"></h1>
+    <p class="brand-copy"><span class="ph">奈良の鹿を、</span><span class="ph">暮らしのそばに。</span></p>
+    <p class="brand-text"><span>奈良の鹿をモチーフにした<span class="ph">オリジナル雑貨ブランド。</span></span><span><span class="ph">日々の暮らしに、</span><span class="ph">ちょっとした可愛さと</span><span class="ph">奈良らしさをお届けします。</span></span></p>
+  </header>
+
+  <main class="page-main" style="display: contents;">
+
+  <!-- 2. メインビジュアル（商品を増やすときは <li>…</li> を1つコピーして書き換える） -->
+  <section class="lineup" aria-labelledby="lineup-title">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 class="section-title" id="lineup-title">鹿ドットシリーズ</h2>
+    <ul class="catalog">
+      <li>
+        <figure>
+          <img src="assets/product-adult.jpg" width="900" height="900" alt="茶色に白い水玉の大人用ショートソックスを、革のサボと合わせて履いた足元">
+          <figcaption>
+            <span class="item-name"><span class="ph">大人用</span><span class="ph">ショートソックス</span></span>
+            <span class="item-spec">23〜27cm</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/product-kids.jpg" width="900" height="900" alt="つま先とかかとがオレンジ色の、水玉のキッズ用ショートソックスを履いた足元">
+          <figcaption>
+            <span class="item-name"><span class="ph">ベビー・キッズ用</span><span class="ph">ショートソックス</span></span>
+            <span class="item-spec">10〜21cm</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/product-arm2.jpg" width="900" height="900" loading="lazy" decoding="async" alt="茶色に白い水玉のアームカバーを両腕に着けた様子">
+          <figcaption>
+            <span class="item-name">アームカバー</span>
+            <span class="item-spec">長さ 約46cm</span>
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure>
+          <img src="assets/product-tape.jpg" width="900" height="900" loading="lazy" decoding="async" alt="茶色に白い水玉のマスキングテープ。1巻は少し引き出してある">
+          <figcaption>
+            <span class="item-name">マスキングテープ</span>
+            <span class="item-spec">18mm × 7m</span>
+          </figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 3. ふるさと納税リンク集 -->
+  <section class="furusato" aria-labelledby="furusato-title">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h2 class="section-title" id="furusato-title">ふるさと納税で鹿ドットを</h2>
+    <p class="furusato-text"><span class="ph">鹿ドットは</span><span class="ph">奈良県奈良市の</span><span class="ph">ふるさと納税返礼品として</span><span class="ph">お選びいただけます。</span></p>
+
+    <!--
+      モールの追加・変更のしかた
+      ・追加：下の <li>…</li> を1つコピーして、href（リンク先）・ロゴ・モール名を書き換える
+      ・リンク先の変更：href="…" の中身だけを書き換える（URLの & は &amp; と書く）
+      ・並び順の変更：<li>…</li> ごと上下に入れ替える
+    -->
+    <ul class="malls">
+      <li>
+        <a class="mall" href="https://search.rakuten.co.jp/search/mall/%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97/?pls=1&amp;sid=349576">
+          <span class="mall-logo" aria-hidden="true">楽</span>
+          <span class="mall-body">
+            <span class="mall-name">楽天ふるさと納税</span>
+            <span class="mall-note">返礼品の一覧を見る</span>
+          </span>
+          <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="mall" href="https://www.furusato-tax.jp/search?city_code%5B%5D=29201&amp;display_company_name_row1=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE+%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97&amp;is_target_companies=1">
+          <span class="mall-logo" aria-hidden="true">チ</span>
+          <span class="mall-body">
+            <span class="mall-name">ふるさとチョイス</span>
+            <span class="mall-note">返礼品の一覧を見る</span>
+          </span>
+          <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="mall" href="https://furunavi.jp/Municipal/Product/Search?municipalid=1198&amp;keyword=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97">
+          <span class="mall-logo" aria-hidden="true">ふ</span>
+          <span class="mall-body">
+            <span class="mall-name">ふるなび</span>
+            <span class="mall-note">返礼品の一覧を見る</span>
+          </span>
+          <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="mall" href="https://furusato.wowma.jp/products/list.php?municipality_code=292010&amp;search_word=%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E3%83%AF%E3%83%B3%E3%82%B9%E3%83%88%E3%83%83%E3%83%97">
+          <span class="mall-logo" aria-hidden="true">au</span>
+          <span class="mall-body">
+            <span class="mall-name">au PAY ふるさと納税</span>
+            <span class="mall-note">返礼品の一覧を見る</span>
+          </span>
+          <span class="mall-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+      </li>
+    </ul>
+    <p class="furusato-foot">各ふるさと納税サイトのページへ移動します。</p>
+  </section>
+
+  </main>
+</div>
+
+<!-- 4. フッター -->
+<div class="tape" aria-hidden="true"></div>
+<footer class="site-footer">
+  <img src="assets/logo.png" width="1125" height="351" loading="lazy" decoding="async" alt="鹿ドット">
+  <p class="footer-company">運営：合同会社ワンストップ</p>
+  <p class="footer-copy">Copyright © SHIKA DOT. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
