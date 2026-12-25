@@ -413,6 +413,12 @@ img.shop-logo {
   outline-offset: 3px;
 }
 
+/* スマホのアプリでしか開けないショップ（TikTok Shop）は、マウスで操作するPCでは出さない */
+@media (hover: hover) and (pointer: fine) {
+  .shop-list li.app-only { display: none; }
+  .shop-list.main-shops { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
 /* SNS（ショップの並びと同じ見た目で3列） */
 .sns-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sns-link { gap: 6px; min-height: 104px; }
@@ -703,18 +709,18 @@ img.mall-logo {
     </ul>
   </section>
 
-  <!-- オンラインショップ（追加するときは <li>…</li> を1つコピーして書き換える。3列×2段で並ぶ。列の数を変えるときは CSS の .shop-list の repeat(…) の数字も変える） -->
+  <!-- オンラインショップ（追加するときは <li>…</li> を1つコピーして書き換える。スマホは3列×2段。TikTok Shop（class="app-only"）はアプリでしか開けないのでPCでは隠し、PCは5つ横並び。列の数を変えるときは CSS の .shop-list の repeat(…) の数字も変える） -->
   <section class="shops" aria-labelledby="shops-title">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="section-title" id="shops-title">オンラインショップ</h2>
     <p class="shops-text"><span class="ph">鹿ドットの商品は、</span><span class="ph">各ショップで</span><span class="ph">お買い求めいただけます。</span></p>
-    <ul class="shop-list">
+    <ul class="shop-list main-shops">
       <li><a class="shop" href="https://shikadot.base.shop/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-base.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">BASE</span></a></li>
       <li><a class="shop" href="https://www.creema.jp/c/shikadot/item/onsale" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-creema.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">Creema</span></a></li>
       <li><a class="shop" href="https://minne.com/@shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-minne.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">minne</span></a></li>
       <li><a class="shop" href="https://shikadot.stores.jp/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-stores.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">STORES</span></a></li>
       <li><a class="shop" href="https://www.iichi.com/shop/shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-iichi.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">iichi</span></a></li>
-      <li><a class="shop" href="https://vt.tiktok.com/ZS9aoxcR1n5vh-MmVUV/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-tiktok.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">TikTok Shop</span></a></li>
+      <li class="app-only"><a class="shop" href="https://vt.tiktok.com/ZS9aoxcR1n5vh-MmVUV/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-tiktok.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">TikTok Shop</span></a></li>
     </ul>
   </section>
 
@@ -806,7 +812,7 @@ img.mall-logo {
       <li><a class="shop" data-shop="minne" href="https://minne.com/@shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-minne.svg" alt="" width="40" height="40" decoding="async"><span class="shop-name">minne</span></a></li>
       <li><a class="shop" data-shop="stores" href="https://shikadot.stores.jp/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-stores.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">STORES</span></a></li>
       <li><a class="shop" data-shop="iichi" href="https://www.iichi.com/shop/shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-iichi.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">iichi</span></a></li>
-      <li><a class="shop" data-shop="tiktok" href="https://vt.tiktok.com/ZS9aoxcR1n5vh-MmVUV/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-tiktok.svg" alt="" width="40" height="40" decoding="async"><span class="shop-name">TikTok Shop</span></a></li>
+      <li class="app-only"><a class="shop" data-shop="tiktok" href="https://vt.tiktok.com/ZS9aoxcR1n5vh-MmVUV/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-tiktok.svg" alt="" width="40" height="40" decoding="async"><span class="shop-name">TikTok Shop</span></a></li>
     </ul>
     <p class="sheet-note">各ショップのページへ移動します。</p>
   </div>
@@ -827,9 +833,9 @@ img.mall-logo {
         a.parentElement.hidden = !url;
         if (url) a.href = url;
       });
-      var list = sheet.querySelector('.sheet-list');
-      list.dataset.count = list.querySelectorAll('li:not([hidden])').length;
       sheet.showModal();
+      var list = sheet.querySelector('.sheet-list');
+      list.dataset.count = Array.prototype.filter.call(list.children, function (li) { return li.getClientRects().length > 0; }).length;
     });
   });
   sheet.addEventListener('click', function (e) {
