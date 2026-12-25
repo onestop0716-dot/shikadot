@@ -139,7 +139,7 @@ h1, h2, p, ul, figure { margin: 0; }
   border-radius: 50%;
   background: var(--sub);
 }
-.dots i:nth-child(2) { background: var(--main); }
+.dots i:nth-child(even) { background: var(--main); }
 
 /* ---------- 2. メインビジュアル ---------- */
 .lineup {
@@ -524,7 +524,7 @@ img.mall-logo {
 
   <!-- 2. メインビジュアル（商品を増やすときは <li>…</li> を1つコピーして書き換える） -->
   <section class="lineup" aria-labelledby="lineup-title">
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="section-title" id="lineup-title">鹿ドットシリーズ</h2>
     <ul class="catalog">
       <li>
@@ -568,7 +568,7 @@ img.mall-logo {
 
   <!-- オンラインショップ（追加するときは <li>…</li> を1つコピーして書き換える。6つ以上にするときは CSS の repeat(5, …) の数字も変える） -->
   <section class="shops" aria-labelledby="shops-title">
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="section-title" id="shops-title">オンラインショップ</h2>
     <p class="shops-text"><span class="ph">鹿ドットの商品は、</span><span class="ph">各ショップで</span><span class="ph">お買い求めいただけます。</span></p>
     <ul class="shop-list">
@@ -582,7 +582,7 @@ img.mall-logo {
 
   <!-- 3. ふるさと納税リンク集 -->
   <section class="furusato" aria-labelledby="furusato-title">
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="section-title" id="furusato-title">ふるさと納税で鹿ドットを</h2>
     <p class="furusato-text"><span class="ph">鹿ドットは</span><span class="ph">奈良県奈良市の</span><span class="ph">ふるさと納税返礼品として</span><span class="ph">お選びいただけます。</span></p>
 
@@ -635,7 +635,7 @@ img.mall-logo {
 
   <!-- SNS（追加するときは <li>…</li> を1つコピーして書き換える。4つ以上にするときは CSS の .sns-list の repeat(3, …) の数字も変える） -->
   <section class="shops sns" aria-labelledby="sns-title">
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="section-title" id="sns-title">鹿ドットのSNS</h2>
     <p class="shops-text"><span class="ph">新しい商品や使い方を、</span><span class="ph">動画でお届けしています。</span></p>
     <ul class="shop-list sns-list">
