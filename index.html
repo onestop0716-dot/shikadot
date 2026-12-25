@@ -206,6 +206,114 @@ h1, h2, p, ul, figure { margin: 0; }
   font-variant-numeric: tabular-nums;
 }
 
+/* 商品写真（タップでショップを選ぶ画面を開く） */
+.item-open {
+  position: relative;
+  display: block;
+  border-radius: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .28s cubic-bezier(.2, .7, .2, 1);
+}
+.item-open img { display: block; transition: box-shadow .28s ease; }
+.item-cta {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 7px 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 1px 3px rgba(73, 57, 46, .16);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  color: var(--main);
+}
+.item-cta svg { width: 12px; height: 12px; }
+@media (hover: hover) {
+  .item-open:hover { transform: translateY(-2px); }
+  .item-open:hover img { box-shadow: var(--shadow-lift); }
+}
+.item-open:active { transform: scale(.99); }
+.item-open:focus-visible { outline: 2px solid var(--main); outline-offset: 3px; }
+
+/* ショップを選ぶ画面（スマホは下から、PCは中央） */
+.sheet {
+  width: 100%;
+  max-width: 600px;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 -8px 40px rgba(73, 57, 46, .18);
+  overflow: visible;
+}
+.sheet::backdrop { background: rgba(73, 57, 46, .38); }
+.sheet[open] { animation: sheet-in .32s cubic-bezier(.2, .7, .2, 1); }
+@keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } }
+.sheet-inner {
+  position: relative;
+  padding: 30px 20px calc(26px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.sheet-eyebrow {
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .14em;
+  color: var(--main);
+}
+.sheet-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: .08em;
+  text-align: center;
+  padding: 0 34px;
+}
+.sheet-list { width: 100%; margin-top: 16px; }
+.sheet-list li[hidden] { display: none; }
+.sheet-note {
+  margin-top: 16px;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: .06em;
+  color: var(--main);
+  text-align: center;
+}
+.sheet-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgba(121, 88, 63, .12);
+  color: var(--main);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.sheet-close svg { width: 14px; height: 14px; }
+.sheet-close:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+@media (min-width: 640px) {
+  .sheet { margin: auto; border-radius: 26px; max-width: 520px; }
+  .sheet-inner { padding: 36px 32px 30px; }
+}
+
 /* 写真がまだ無い商品用の差し替え枠（img の代わりに <div class="photo-slot">写真準備中</div>） */
 .photo-slot {
   aspect-ratio: 1 / 1;
@@ -512,6 +620,9 @@ img.mall-logo {
 
 @media (prefers-reduced-motion: reduce) {
   .mall, .mall-arrow, .shop, .shop-logo { transition: none; }
+  .item-open, .item-open img { transition: none; }
+  .item-open:hover, .item-open:active { transform: none; }
+  .sheet[open] { animation: none; }
   .mall:hover, .mall:active, .mall:hover .mall-arrow, .shop:hover, .shop:active { transform: none; }
 }
 </style>
@@ -533,10 +644,18 @@ img.mall-logo {
   <section class="lineup" aria-labelledby="lineup-title">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="section-title" id="lineup-title">鹿ドットシリーズ</h2>
+    <!--
+      商品写真をタップすると、ショップを選ぶ画面が開く
+      ・リンク先の変更：<a class="item-open" …> の data-base / data-creema / data-minne / data-stores / data-iichi を書き換える
+      ・あるショップで扱っていない商品は、その data-◯◯ を消すと、そのショップは表示されない
+    -->
     <ul class="catalog">
       <li>
         <figure>
-          <img src="assets/product-adult.jpg" width="900" height="900" alt="茶色に白い水玉の大人用ショートソックスを、革のサボと合わせて履いた足元">
+          <a class="item-open" href="https://shikadot.base.shop/items/64870116" data-name="大人用ショートソックス" data-base="https://shikadot.base.shop/items/64870116" data-creema="https://www.creema.jp/item/14450125/detail" data-minne="https://minne.com/items/33475708" data-stores="https://shikadot.stores.jp/" data-iichi="https://www.iichi.com/shop/shikadot" aria-haspopup="dialog">
+            <img src="assets/product-adult.jpg" width="900" height="900" alt="茶色に白い水玉の大人用ショートソックスを、革のサボと合わせて履いた足元">
+            <span class="item-cta" aria-hidden="true">ショップで見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
+          </a>
           <figcaption>
             <span class="item-name"><span class="ph">大人用</span><span class="ph">ショートソックス</span></span>
             <span class="item-spec">23〜27cm</span>
@@ -545,7 +664,10 @@ img.mall-logo {
       </li>
       <li>
         <figure>
-          <img src="assets/product-kids2.jpg" width="900" height="900" alt="水玉のキッズ用ショートソックスを履いて、並んで座る子ども2人">
+          <a class="item-open" href="https://shikadot.base.shop/items/67991218" data-name="ベビー・キッズ用ショートソックス" data-base="https://shikadot.base.shop/items/67991218" data-creema="https://www.creema.jp/item/14810122/detail" data-minne="https://minne.com/items/33772120" data-stores="https://shikadot.stores.jp/" data-iichi="https://www.iichi.com/shop/shikadot" aria-haspopup="dialog">
+            <img src="assets/product-kids2.jpg" width="900" height="900" alt="水玉のキッズ用ショートソックスを履いて、並んで座る子ども2人">
+            <span class="item-cta" aria-hidden="true">ショップで見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
+          </a>
           <figcaption>
             <span class="item-name"><span class="ph">ベビー・キッズ用</span><span class="ph">ショートソックス</span></span>
             <span class="item-spec">10〜21cm</span>
@@ -554,7 +676,10 @@ img.mall-logo {
       </li>
       <li>
         <figure>
-          <img src="assets/product-arm3.jpg" width="900" height="900" loading="lazy" decoding="async" alt="茶色に白い水玉のアームカバーを着けた手元">
+          <a class="item-open" href="https://shikadot.base.shop/items/73002640" data-name="アームカバー" data-base="https://shikadot.base.shop/items/73002640" data-creema="https://www.creema.jp/item/15653897/detail" data-minne="https://minne.com/items/36016490" data-stores="https://shikadot.stores.jp/" data-iichi="https://www.iichi.com/listing/item/2382426" aria-haspopup="dialog">
+            <img src="assets/product-arm3.jpg" width="900" height="900" loading="lazy" decoding="async" alt="茶色に白い水玉のアームカバーを着けた手元">
+            <span class="item-cta" aria-hidden="true">ショップで見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
+          </a>
           <figcaption>
             <span class="item-name">アームカバー</span>
             <span class="item-spec">長さ 約46cm</span>
@@ -563,7 +688,10 @@ img.mall-logo {
       </li>
       <li>
         <figure>
-          <img src="assets/product-tape.jpg" width="900" height="900" loading="lazy" decoding="async" alt="茶色に白い水玉のマスキングテープ。1巻は少し引き出してある">
+          <a class="item-open" href="https://shikadot.base.shop/items/68070142" data-name="マスキングテープ" data-base="https://shikadot.base.shop/items/68070142" data-creema="https://www.creema.jp/item/14821677/detail" data-minne="https://minne.com/items/34256623" data-stores="https://shikadot.stores.jp/" data-iichi="https://www.iichi.com/listing/item/2314518" aria-haspopup="dialog">
+            <img src="assets/product-tape.jpg" width="900" height="900" loading="lazy" decoding="async" alt="茶色に白い水玉のマスキングテープ。1巻は少し引き出してある">
+            <span class="item-cta" aria-hidden="true">ショップで見る<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
+          </a>
           <figcaption>
             <span class="item-name">マスキングテープ</span>
             <span class="item-spec">18mm × 7m</span>
@@ -663,5 +791,46 @@ img.mall-logo {
   <p class="footer-copy">Copyright © SHIKA DOT. All Rights Reserved.</p>
 </footer>
 
+<!-- 商品写真をタップしたときに開く「ショップを選ぶ」画面 -->
+<dialog class="sheet" id="shop-sheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner">
+    <button class="sheet-close" type="button" aria-label="閉じる"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    <p class="sheet-eyebrow">ショップを選ぶ</p>
+    <h2 class="sheet-title" id="sheet-title">鹿ドット</h2>
+    <ul class="shop-list sheet-list">
+      <li><a class="shop" data-shop="base" href="https://shikadot.base.shop/"><img class="shop-logo" src="assets/shop-base.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">BASE</span></a></li>
+      <li><a class="shop" data-shop="creema" href="https://www.creema.jp/c/shikadot/item/onsale"><img class="shop-logo" src="assets/shop-creema.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">Creema</span></a></li>
+      <li><a class="shop" data-shop="minne" href="https://minne.com/@shikadot"><img class="shop-logo" src="assets/shop-minne.svg" alt="" width="40" height="40" decoding="async"><span class="shop-name">minne</span></a></li>
+      <li><a class="shop" data-shop="stores" href="https://shikadot.stores.jp/"><img class="shop-logo" src="assets/shop-stores.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">STORES</span></a></li>
+      <li><a class="shop" data-shop="iichi" href="https://www.iichi.com/shop/shikadot"><img class="shop-logo" src="assets/shop-iichi.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">iichi</span></a></li>
+    </ul>
+    <p class="sheet-note">各ショップのページへ移動します。</p>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var sheet = document.getElementById('shop-sheet');
+  if (!sheet || typeof sheet.showModal !== 'function') return;
+  var title = document.getElementById('sheet-title');
+  var links = sheet.querySelectorAll('a[data-shop]');
+  document.querySelectorAll('.item-open').forEach(function (opener) {
+    opener.addEventListener('click', function (e) {
+      e.preventDefault();
+      title.textContent = opener.dataset.name || '';
+      links.forEach(function (a) {
+        var url = opener.dataset[a.dataset.shop];
+        a.parentElement.hidden = !url;
+        if (url) a.href = url;
+      });
+      sheet.showModal();
+    });
+  });
+  sheet.addEventListener('click', function (e) {
+    if (e.target === sheet || e.target.closest('.sheet-close') || e.target.closest('a[data-shop]')) sheet.close();
+  });
+  window.addEventListener('pageshow', function () { if (sheet.open) sheet.close(); });
+})();
+</script>
 </body>
 </html>
