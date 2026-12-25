@@ -282,7 +282,8 @@ h1, h2, p, ul, figure { margin: 0; }
   text-align: center;
   padding: 0 34px;
 }
-.sheet-list { width: 100%; margin-top: 16px; }
+.shop-list.sheet-list { width: 100%; margin-top: 16px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.shop-list.sheet-list[data-count="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sheet-list li[hidden] { display: none; }
 .sheet-note {
   margin-top: 16px;
@@ -343,7 +344,7 @@ h1, h2, p, ul, figure { margin: 0; }
   padding: 0;
   margin-top: 8px;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
 .shop {
@@ -388,6 +389,7 @@ img.shop-logo {
   box-shadow: 0 0 0 1px rgba(121, 88, 63, .14);
 }
 .shop-name {
+  text-align: center;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 12px;
@@ -646,7 +648,7 @@ img.mall-logo {
     <h2 class="section-title" id="lineup-title">鹿ドットシリーズ</h2>
     <!--
       商品写真をタップすると、ショップを選ぶ画面が開く
-      ・リンク先の変更：<a class="item-open" …> の data-base / data-creema / data-minne / data-stores / data-iichi を書き換える
+      ・リンク先の変更：<a class="item-open" …> の data-base / data-creema / data-minne / data-stores / data-iichi / data-tiktok を書き換える
       ・あるショップで扱っていない商品は、その data-◯◯ を消すと、そのショップは表示されない
     -->
     <ul class="catalog">
@@ -701,7 +703,7 @@ img.mall-logo {
     </ul>
   </section>
 
-  <!-- オンラインショップ（追加するときは <li>…</li> を1つコピーして書き換える。6つ以上にするときは CSS の repeat(5, …) の数字も変える） -->
+  <!-- オンラインショップ（追加するときは <li>…</li> を1つコピーして書き換える。3列×2段で並ぶ。列の数を変えるときは CSS の .shop-list の repeat(…) の数字も変える） -->
   <section class="shops" aria-labelledby="shops-title">
     <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h2 class="section-title" id="shops-title">オンラインショップ</h2>
@@ -712,6 +714,7 @@ img.mall-logo {
       <li><a class="shop" href="https://minne.com/@shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-minne.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">minne</span></a></li>
       <li><a class="shop" href="https://shikadot.stores.jp/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-stores.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">STORES</span></a></li>
       <li><a class="shop" href="https://www.iichi.com/shop/shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-iichi.png" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">iichi</span></a></li>
+      <li><a class="shop" href="https://vt.tiktok.com/ZS9aoxcR1n5vh-MmVUV/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-tiktok.svg" alt="" width="40" height="40" loading="lazy" decoding="async"><span class="shop-name">TikTok Shop</span></a></li>
     </ul>
   </section>
 
@@ -803,6 +806,7 @@ img.mall-logo {
       <li><a class="shop" data-shop="minne" href="https://minne.com/@shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-minne.svg" alt="" width="40" height="40" decoding="async"><span class="shop-name">minne</span></a></li>
       <li><a class="shop" data-shop="stores" href="https://shikadot.stores.jp/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-stores.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">STORES</span></a></li>
       <li><a class="shop" data-shop="iichi" href="https://www.iichi.com/shop/shikadot" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-iichi.png" alt="" width="40" height="40" decoding="async"><span class="shop-name">iichi</span></a></li>
+      <li><a class="shop" data-shop="tiktok" href="https://vt.tiktok.com/ZS9aoxcR1n5vh-MmVUV/" target="_blank" rel="noopener"><img class="shop-logo" src="assets/shop-tiktok.svg" alt="" width="40" height="40" decoding="async"><span class="shop-name">TikTok Shop</span></a></li>
     </ul>
     <p class="sheet-note">各ショップのページへ移動します。</p>
   </div>
@@ -823,6 +827,8 @@ img.mall-logo {
         a.parentElement.hidden = !url;
         if (url) a.href = url;
       });
+      var list = sheet.querySelector('.sheet-list');
+      list.dataset.count = list.querySelectorAll('li:not([hidden])').length;
       sheet.showModal();
     });
   });
